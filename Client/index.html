@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/4.1.4/css/buttons.dataTables.min.css">
+    <style>
+        body {
+            background-color: #0b0f19 !important;
+            color: #f8fafc;
+            font-family: system-ui, sans-serif;
+        }
+        .navbar {
+            background-color: #111827;
+            border-color: #263244 !important;
+            padding: 14px 0;
+        }
+        .bg-default {
+            background-color: #111827 !important;
+        }
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .nav-link {
+            color: #9ca3af !important;
+            padding: 8px 16px !important;
+            transition: 0.2s;
+        }
+        .nav-link:hover,
+        .navbar-brand:hover {
+            color: #ffffff !important;
+        }
+        .btn {
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-weight: 500;
+        }
+        .btn-outline-light:hover {
+            background-color: #6366f1;
+            border-color: #6366f1;
+        }
+        .modal-content {
+            background-color: #111827 !important;
+            border: 1px solid #293548;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .modal-header,
+        .modal-footer {
+            border-color: #293548;
+            padding: 20px 24px;
+        }
+        .modal-title {
+            font-weight: 700;
+            font-size: 19px !important;
+        }
+        .modal-body {
+            padding: 24px;
+        }
+        .modal-body h6 {
+            color: #a5b4fc;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #293548;
+        }
+        .form-control {
+            background-color: #0b1220 !important;
+            color: #ffffff !important;
+            border: 1px solid #344256;
+            border-radius: 8px;
+            padding: 11px 13px;
+            font-size: 14px;
+        }
+        .form-control::placeholder {
+            color: #7c8798;
+        }
+        .form-control:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        .btn-close {
+            filter: invert(1);
+        }
+        .modal-footer .btn {
+            padding: 9px 20px;
+        }
+        .modal-footer .btn:last-child {
+            background-color: #6366f1 !important;
+            border: 1px solid #6366f1 !important;
+        }
+        .modal-footer .btn:last-child:hover {
+            background-color: #4f46e5 !important;
+        }
+        .active{
+            color: white !important;
+        }
+        td{
+            background-color: #111827 !important;
+            color: white !important;
+        }
+        @media (max-width: 576px) {
+            .modal-body {
+                padding: 18px;
+            }
+            .modal-header,
+            .modal-footer {
+                padding: 16px 18px;
+            }
+            .modal-dialog {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+<nav class="navbar navbar-expand-lg border">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand text-white" href="#">
+            JobTracker
+        </a>
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="#">
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" aria-current="page" href="#">
+                        Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#">
+                        Job List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex mt-3 mt-lg-0">
+                <button type="button"
+                    class="btn btn-outline-light"
+                    data-bs-toggle="modal"
+                    data-bs-target="#exampleModal"
+                    data-bs-whatever="@getbootstrap">
+                    + New Application
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<button class="btn btn-outline-light mt-4 ms-2">Switch to visual</button>
+
+<div class="input-group container mt-4 mb-4">
+    <input type="date" id="from" class="form-control">
+    <input type="date" id="to" class="form-control">
+    <button id="dateFilter" onclick="dateFilter()" class="btn btn-outline-primary">Apply</button>
+</div>
+
+<div class="container mt-4" >
+    <table id="example" class="display mt-4 table table-striped" style="width:100%">
+        <thead>
+            <tr>
+                <th class="bg-default text-white text-nowrap">Company Name</th>
+                <th class="bg-default text-white text-nowrap">Industry</th>
+                <th class="bg-default text-white text-nowrap">Contact info</th>
+                <th class="bg-default text-white text-nowrap">Location</th>
+                <th class="bg-default text-white text-nowrap">Job Title</th>
+                <th class="bg-default text-white text-nowrap">Application Date</th>
+                <th class="bg-default text-white text-nowrap">Status</th>
+                <th class="bg-default text-white text-nowrap">Notes</th>
+                <th class="bg-default text-white text-nowrap">Document</th>
+                <th class="bg-default text-white text-nowrap">Interview Date</th>
+                <th class="bg-default text-white text-nowrap">Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content bg-black text-white">
+            <div class="modal-header">
+                <div>
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        New Application
+                    </h1>
+                    <small class="text-secondary">
+                        Add details about your job application
+                    </small>
+                </div>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="ApplicationForm" onsubmit="submitApplication(event)">
+                    <h6 class="mt-2">Company Details</h6>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="name">Company Name *</label>
+                            <input type="text" name="name" class="form-control bg-black text-white" placeholder="Company Name">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="industry">Industry *</label>
+                            <input type="text" name="industry" class="form-control bg-black text-white" placeholder="Industry">
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="size">Size *</label>
+                            <input type="number" name="size" class="form-control bg-black text-white" placeholder="Company Size">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="contact_info">Contact Info *</label>
+                            <input type="text" name="contact_info" class="form-control bg-black text-white" placeholder="Contact Info">
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="location">Location *</label>
+                            <input type="text" name="location" class="form-control bg-black text-white" placeholder="Company Location">
+                        </div>
+                    </div>
+
+                    <h6 class="mt-4">Application Details</h6>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="job_title">Job Title *</label>
+                            <input type="text" name="job_title" class="form-control bg-black text-white" placeholder="Job Title">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="interview_date">Application Date *</label>
+                            <input type="date" class="form-control bg-black text-white" name="application_date" placeholder="Application Date">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="status">Status *</label>
+                            <input type="text" name="status" class="form-control bg-black text-white" placeholder="Status">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="notes">Notes</label>
+                            <input type="text" name="notes" class="form-control bg-black text-white" placeholder="Notes">
+                        </div>
+                    </div>
+                    <!-- <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <input type="file" name="document" accept="image" class="form-control bg-black text-white" placeholder="Document">
+                        </div>
+                    </div> -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="Document">Document</label>
+                            <input type="file" name="document" class="form-control bg-black text-white" placeholder="Document">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="interview_date">Interview Date</label>
+                            <input type="date" name="interview_date" class="form-control bg-black text-white" placeholder="interview_date">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-white" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn bg-black text-white border applicationSubmit">Send Application</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.datatables.net/3.1.6/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/4.1.4/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/4.1.4/js/buttons.dataTables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfmake@0.3.11/build/pdfmake.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfmake@0.3.11/build/vfs_fonts.js"></script>
+<script src="index.js"></script>
+
+</html>
