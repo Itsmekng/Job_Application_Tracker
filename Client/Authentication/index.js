@@ -1,4 +1,4 @@
-if(localStorage.getItem('token') != ""){
+if(localStorage.getItem('token') != null){
     window.location.href = "../index.html";
 }
 

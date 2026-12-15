@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../commonCss.css">
+</head>
+<body class="bodystyle">
+    <nav class="navbar navbar-expand-lg border">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand text-white" href="#">
+            JobTracker
+        </a>
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="../index.html">
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-white" aria-current="page" href="#">
+                        Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="../JobList/jobList.html">
+                        Job List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" onclick="Logout()" href="../Authentication/signIn.html">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex mt-3 mt-lg-0">
+                <!-- <button type="button"
+                    class="btn btn-outline-light"
+                    data-bs-toggle="modal"
+                    data-bs-target="#exampleModal"
+                    data-bs-whatever="@getbootstrap">
+                    + New Application
+                </button> -->
+            </div>
+        </div>
+    </div>
+</nav>
+
+<form onsubmit="handleSubmit(event)" class="container border p-4 rounded">
+
+    <div class="text-center mb-4">
+        <span class="avatar">
+            <img class="avatar-img rounded-circle" src="" alt="mdo" width="60" height="60">
+        </span>
+        <h1 class="Profile_Name" class="mt-2">Profile Name</h1>
+    </div>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <input type="text" name="name" class="form-control bg-black text-white" disabled placeholder="Full Name" title="Full Name">
+        </div>
+        <div class="col-md-6">
+            <input type="email" name="email" class="form-control bg-black text-white" disabled placeholder="Email" title="Email">
+        </div>
+    </div>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <input type="text" name="current_job_role" class="form-control bg-black text-white" disabled placeholder="Current Job Role" title="Current Job Role">
+        </div>
+        <div class="col-md-6">
+            <input type="number" name="experience_years" class="form-control bg-black text-white" disabled placeholder="Experience" title="Experience">  
+        </div>
+    </div>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <input type="text" name="skills" class="form-control bg-black text-white" disabled placeholder="Skills" title="Skills">
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="preferred_locations" class="form-control bg-black text-white" disabled placeholder="Preferred Location" title="Preferred Location">
+        </div>
+    </div>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <input type="text" name="linkedin_url" class="form-control bg-black text-white" disabled placeholder="Linkedin" title="Linkedin">
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="portfolio_url" class="form-control bg-black text-white" disabled placeholder="Portfolio" title="Portfolio">
+        </div>
+    </div>
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <input type="text" name="resume_url" accept="image" class="form-control bg-black text-white" disabled placeholder="Resume" title="Resume">
+        </div>
+        <div class="col-md-6 d-block Edit">
+            <button type="button" class="btn btn-outline-light" >Edit</button>
+        </div>
+        <div class="col-md-6 submitButton d-none">
+            <button type="submit" class="btn btn-outline-light" >Submit</button>
+        </div>
+    </div>
+</form>
+<form class="avatarUploadForm d-none" onsubmit="uploadAvatar(event)">
+    <input type="file" name="avatar" class="avatarImg" accept="image/*">
+</form>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="index.js"></script>
+</html>

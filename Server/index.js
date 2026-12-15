@@ -5,6 +5,7 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 require('dotenv').config();
 require("./models/index.js");
+require('./cronJob/sendReminder.js');
 
 app.use(cors());
 app.use(express.json());

@@ -8,123 +8,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/4.1.4/css/buttons.dataTables.min.css">
-    <style>
-        body {
-            background-color: #0b0f19 !important;
-            color: #f8fafc;
-            font-family: system-ui, sans-serif;
-        }
-        .navbar {
-            background-color: #111827;
-            border-color: #263244 !important;
-            padding: 14px 0;
-        }
-        .bg-default {
-            background-color: #111827 !important;
-        }
-        .navbar-brand {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        .nav-link {
-            color: #9ca3af !important;
-            padding: 8px 16px !important;
-            transition: 0.2s;
-        }
-        .nav-link:hover,
-        .navbar-brand:hover {
-            color: #ffffff !important;
-        }
-        .btn {
-            border-radius: 8px;
-            padding: 9px 18px;
-            font-weight: 500;
-        }
-        .btn-outline-light:hover {
-            background-color: #6366f1;
-            border-color: #6366f1;
-        }
-        .modal-content {
-            background-color: #111827 !important;
-            border: 1px solid #293548;
-            border-radius: 14px;
-            overflow: hidden;
-        }
-        .modal-header,
-        .modal-footer {
-            border-color: #293548;
-            padding: 20px 24px;
-        }
-        .modal-title {
-            font-weight: 700;
-            font-size: 19px !important;
-        }
-        .modal-body {
-            padding: 24px;
-        }
-        .modal-body h6 {
-            color: #a5b4fc;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #293548;
-        }
-        .form-control {
-            background-color: #0b1220 !important;
-            color: #ffffff !important;
-            border: 1px solid #344256;
-            border-radius: 8px;
-            padding: 11px 13px;
-            font-size: 14px;
-        }
-        .form-control::placeholder {
-            color: #7c8798;
-        }
-        .form-control:focus {
-            border-color: #818cf8;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-        }
-        .btn-close {
-            filter: invert(1);
-        }
-        .modal-footer .btn {
-            padding: 9px 20px;
-        }
-        .modal-footer .btn:last-child {
-            background-color: #6366f1 !important;
-            border: 1px solid #6366f1 !important;
-        }
-        .modal-footer .btn:last-child:hover {
-            background-color: #4f46e5 !important;
-        }
-        .active{
-            color: white !important;
-        }
-        td{
-            background-color: #111827 !important;
-            color: white !important;
-        }
-        @media (max-width: 576px) {
-            .modal-body {
-                padding: 18px;
-            }
-            .modal-header,
-            .modal-footer {
-                padding: 16px 18px;
-            }
-            .modal-dialog {
-                margin: 10px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="./commonCss.css">
 </head>
 
-<body class="bg-black text-white">
+<body class="bg-black text-white bodystyle">
 <nav class="navbar navbar-expand-lg border">
-    <div class="container-fluid px-4">
+    <div class="container-fluid px-4">  
         <a class="navbar-brand text-white" href="#">
             JobTracker
         </a>
@@ -144,17 +33,17 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" aria-current="page" href="#">
+                    <a class="nav-link text-white" aria-current="page" href="/Profile/profile.html">
                         Profile
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="#">
+                    <a class="nav-link text-white" href="./JobList/jobList.html">
                         Job List
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="#">
+                    <a class="nav-link text-white" onclick="Logout()" href="./Authentication/signIn.html">
                         Logout
                     </a>
                 </li>
@@ -172,34 +61,69 @@
     </div>
 </nav>
 
-<button class="btn btn-outline-light mt-4 ms-2">Switch to visual</button>
+<button class="btn btn-outline-light mt-4 ms-2 switch_To_Visual">Switch to visual</button>
 
-<div class="input-group container mt-4 mb-4">
-    <input type="date" id="from" class="form-control">
-    <input type="date" id="to" class="form-control">
-    <button id="dateFilter" onclick="dateFilter()" class="btn btn-outline-primary">Apply</button>
+<div class="Dashboard d-block">
+    <div class="input-group container mt-4 mb-4">
+        <input type="date" id="from" class="form-control">
+        <input type="date" id="to" class="form-control">
+    </div>
+    <div class="input-group container mt-4 mb-4">
+        <input type="text" id="job_title" placeholder="Job Title" class="form-control">
+        <select type="text" id="status" class="form-control">
+            <option value="" selected>Status</option>
+            <option value="pending">Pending</option>
+            <option value="selected">Selected</option>
+        </select>
+        <button id="dateFilter" onclick="dateFilter()" class="btn btn-outline-primary">Apply</button>
+    </div>
+
+    <div class="container mt-4" >
+        <table id="example" class="display mt-4 table table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th class="bg-default text-white text-nowrap">Company Name</th>
+                    <th class="bg-default text-white text-nowrap">Industry</th>
+                    <th class="bg-default text-white text-nowrap">Contact info</th>
+                    <th class="bg-default text-white text-nowrap">Location</th>
+                    <th class="bg-default text-white text-nowrap">Job Title</th>
+                    <th class="bg-default text-white text-nowrap">Application Date</th>
+                    <th class="bg-default text-white text-nowrap">Status</th>
+                    <th class="bg-default text-white text-nowrap">Notes</th>
+                    <th class="bg-default text-white text-nowrap">Document</th>
+                    <th class="bg-default text-white text-nowrap">Interview Date</th>
+                    <th class="bg-default text-white text-nowrap">Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+    </div>
 </div>
 
-<div class="container mt-4" >
-    <table id="example" class="display mt-4 table table-striped" style="width:100%">
-        <thead>
-            <tr>
-                <th class="bg-default text-white text-nowrap">Company Name</th>
-                <th class="bg-default text-white text-nowrap">Industry</th>
-                <th class="bg-default text-white text-nowrap">Contact info</th>
-                <th class="bg-default text-white text-nowrap">Location</th>
-                <th class="bg-default text-white text-nowrap">Job Title</th>
-                <th class="bg-default text-white text-nowrap">Application Date</th>
-                <th class="bg-default text-white text-nowrap">Status</th>
-                <th class="bg-default text-white text-nowrap">Notes</th>
-                <th class="bg-default text-white text-nowrap">Document</th>
-                <th class="bg-default text-white text-nowrap">Interview Date</th>
-                <th class="bg-default text-white text-nowrap">Action</th>
-            </tr>
-        </thead>
-        <tbody id="tableBody">
-        </tbody>
-    </table>
+<div class="row g-4 px-2">
+    <div class="Charts d-none col-12 col-xl-6">
+        <div class="card bg-dark text-white border-secondary shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-1">Application Overview</h5>
+                <p class="text-secondary small mb-4">Visual summary of your applications</p>
+                <div class="chart-container">
+                    <canvas id="applicationChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="Charts d-none col-12 col-xl-6">
+        <div class="card bg-dark text-white border-secondary shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-1">Daily Applications</h5>
+                <p class="text-secondary small mb-4">Your daily application activity</p>
+                <div class="chart-container">
+                    <canvas id="applicationChart2"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="modal fade" id="exampleModal" tabindex="-1"
@@ -220,32 +144,32 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="ApplicationForm" onsubmit="submitApplication(event)">
+                <form data-action="createApplication" class="ApplicationForm" onsubmit="submitApplication(event)">
                     <h6 class="mt-2">Company Details</h6>
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
                             <label for="name">Company Name *</label>
-                            <input type="text" name="name" class="form-control bg-black text-white" placeholder="Company Name">
+                            <input type="text" name="name" required class="form-control bg-black text-white" placeholder="Company Name">
                         </div>
                         <div class="col-md-6">
                             <label for="industry">Industry *</label>
-                            <input type="text" name="industry" class="form-control bg-black text-white" placeholder="Industry">
+                            <input type="text" name="industry" required class="form-control bg-black text-white" placeholder="Industry">
                         </div>
                     </div>
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
                             <label for="size">Size *</label>
-                            <input type="number" name="size" class="form-control bg-black text-white" placeholder="Company Size">
+                            <input type="number" name="size" required class="form-control bg-black text-white" placeholder="Company Size">
                         </div>
                         <div class="col-md-6">
                             <label for="contact_info">Contact Info *</label>
-                            <input type="text" name="contact_info" class="form-control bg-black text-white" placeholder="Contact Info">
+                            <input type="text" name="contact_info" required class="form-control bg-black text-white" placeholder="Contact Info">
                         </div>
                     </div>
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
                             <label for="location">Location *</label>
-                            <input type="text" name="location" class="form-control bg-black text-white" placeholder="Company Location">
+                            <input type="text" name="location" required class="form-control bg-black text-white" placeholder="Company Location">
                         </div>
                     </div>
 
@@ -253,33 +177,33 @@
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
                             <label for="job_title">Job Title *</label>
-                            <input type="text" name="job_title" class="form-control bg-black text-white" placeholder="Job Title">
+                            <input type="text" name="job_title" required class="form-control bg-black text-white" placeholder="Job Title">
                         </div>
                         <div class="col-md-6">
                             <label for="interview_date">Application Date *</label>
-                            <input type="date" class="form-control bg-black text-white" name="application_date" placeholder="Application Date">
+                            <input type="date" class="form-control bg-black text-white" required name="application_date" placeholder="Application Date">
                         </div>
                     </div>
 
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
                             <label for="status">Status *</label>
-                            <input type="text" name="status" class="form-control bg-black text-white" placeholder="Status">
+                            <select name="status" required class="form-select bg-default text-white">
+                                <option value="" disabled selected>Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="not_submitted">Not Submitted</option>
+                                <option value="selected">Selected</option>
+                            </select>
                         </div>
                         <div class="col-md-6">
                             <label for="notes">Notes</label>
                             <input type="text" name="notes" class="form-control bg-black text-white" placeholder="Notes">
                         </div>
                     </div>
-                    <!-- <div class="row g-3 mt-1">
-                        <div class="col-md-6">
-                            <input type="file" name="document" accept="image" class="form-control bg-black text-white" placeholder="Document">
-                        </div>
-                    </div> -->
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
                             <label for="Document">Document</label>
-                            <input type="file" name="document" class="form-control bg-black text-white" placeholder="Document">
+                            <input type="file" name="document" accept="image/*,video/*,.pdf,.doc,.docx" class="form-control bg-black text-white" placeholder="Document">
                         </div>
                         <div class="col-md-6">
                             <label for="interview_date">Interview Date</label>
@@ -305,6 +229,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.3.11/build/pdfmake.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.3.11/build/vfs_fonts.js"></script>
+<script src="https://cdnjs.com/libraries/Chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="index.js"></script>
 
 </html>

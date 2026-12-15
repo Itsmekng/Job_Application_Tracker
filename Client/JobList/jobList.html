@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/4.1.4/css/buttons.dataTables.min.css">
+    <link rel="stylesheet" href="../commonCss.css">
+</head>
+
+<body class="bg-black text-white">
+<nav class="navbar navbar-expand-lg border">
+    <div class="container-fluid px-4">  
+        <a class="navbar-brand text-white" href="#">
+            JobTracker
+        </a>
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="../index.html">
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" aria-current="page" href="../Profile/profile.html">
+                        Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="#">
+                        Job List
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" onclick="Logout()" href="../Authentication/signIn.html">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex mt-3 mt-lg-0">
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="Dashboard d-block">
+    <div class="input-group container mt-4 mb-4">
+        <input type="date" id="from" class="form-control">
+        <input type="date" id="to" class="form-control">
+    </div>
+    <div class="input-group container mt-4 mb-4">
+        <input type="text" id="job_title" placeholder="Job Title" class="form-control">
+        <!-- <select type="text" id="status" class="form-control">
+            <option value="" selected>Status</option>
+            <option value="pending">Pending</option>
+            <option value="selected">Selected</option>
+        </select> -->
+        <button id="dateFilter" onclick="dateFilter()" class="btn btn-outline-primary">Apply</button>
+    </div>
+
+    <div class="container mt-4" >
+        <table id="example" class="display mt-4 table table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th class="bg-default text-white text-nowrap">Company Name</th>
+                    <th class="bg-default text-white text-nowrap">Industry</th>
+                    <th class="bg-default text-white text-nowrap">Contact info</th>
+                    <th class="bg-default text-white text-nowrap">Location</th>
+                    <th class="bg-default text-white text-nowrap">Job Title</th>
+                    <th class="bg-default text-white text-nowrap">Application Date</th>
+                    <th class="bg-default text-white text-nowrap">Status</th>
+                    <th class="bg-default text-white text-nowrap">Notes</th>
+                    <th class="bg-default text-white text-nowrap">Document</th>
+                    <th class="bg-default text-white text-nowrap">Interview Date</th>
+                    <th class="bg-default text-white text-nowrap">Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content bg-black text-white">
+            <div class="modal-header">
+                <div>
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        New Application
+                    </h1>
+                    <small class="text-secondary">
+                        Add details about your job application
+                    </small>
+                </div>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form data-action="createApplication" class="ApplicationForm" onsubmit="submitApplication(event)">
+                    <h6 class="mt-2">Company Details</h6>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="name">Company Name *</label>
+                            <input type="text" name="name" required class="form-control bg-black text-white" placeholder="Company Name">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="industry">Industry *</label>
+                            <input type="text" name="industry" required class="form-control bg-black text-white" placeholder="Industry">
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="size">Size *</label>
+                            <input type="number" name="size" required class="form-control bg-black text-white" placeholder="Company Size">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="contact_info">Contact Info *</label>
+                            <input type="text" name="contact_info" required class="form-control bg-black text-white" placeholder="Contact Info">
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="location">Location *</label>
+                            <input type="text" name="location" required class="form-control bg-black text-white" placeholder="Company Location">
+                        </div>
+                    </div>
+
+                    <h6 class="mt-4">Application Details</h6>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="job_title">Job Title *</label>
+                            <input type="text" name="job_title" required class="form-control bg-black text-white" placeholder="Job Title">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="interview_date">Application Date *</label>
+                            <input type="date" class="form-control bg-black text-white" required name="application_date" placeholder="Application Date">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="status">Status *</label>
+                            <select name="status" required class="form-select bg-default text-white">
+                                <option value="" disabled selected>Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="not_submitted">Not Submitted</option>
+                                <option value="selected">Selected</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="notes">Notes</label>
+                            <input type="text" name="notes" class="form-control bg-black text-white" placeholder="Notes">
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label for="Document">Document</label>
+                            <input type="file" name="document" accept="image/*,video/*,.pdf,.doc,.docx" class="form-control bg-black text-white" placeholder="Document">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="interview_date">Interview Date</label>
+                            <input type="date" name="interview_date" class="form-control bg-black text-white" placeholder="interview_date">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-white" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn bg-black text-white border applicationSubmit">Send Application</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.datatables.net/3.1.6/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/4.1.4/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/4.1.4/js/buttons.dataTables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfmake@0.3.11/build/pdfmake.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfmake@0.3.11/build/vfs_fonts.js"></script>
+<script src="index.js"></script>
+
+</html>
